@@ -9,33 +9,131 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; color: #182321; background-color: #ffffff; }
-    h1, h2, .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
-    .pill-tag { border: 1px solid #e2e8f0; border-radius: 9999px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 500; background: #fff; }
-    .card-border { border: 1px solid #e5e7eb; border-radius: 1rem; background: #ffffff; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #182321;
+      background-color: #fcfdfc;
+      overflow-x: hidden;
+    }
+    h1, h2, .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Ambient floating gradient blobs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(20px, -18px) scale(1.05); }
+    }
+    .blob-float { animation: floatSlow 9s ease-in-out infinite; }
+    .blob-float-delay { animation: floatSlow 12s ease-in-out 3s infinite; }
+
+    /* Infinite smooth marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+
+    /* Scroll reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive card lift */
+    .interactive-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 1.15rem;
+      background: #ffffff;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px -12px rgba(19, 42, 37, 0.10);
+      border-color: #a7f3d0;
+    }
+
+    .pill-tag {
+      border: 1px solid #e2e8f0;
+      border-radius: 9999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: #fff;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .pill-tag:hover {
+      transform: scale(1.04);
+      background-color: #f0fdf4;
+    }
+
+    /* Progress bar fill animation */
+    .bar-fill {
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Pulse ring for WhatsApp button */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .whatsapp-pulse::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10b981;
+      z-index: -1;
+      animation: pulseRing 2.2s infinite;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900 relative">
+
+  <!-- Decorative Ambient Background Blobs -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="blob-float absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-100/45 blur-3xl"></div>
+    <div class="blob-float-delay absolute top-1/3 -left-32 w-96 h-96 rounded-full bg-amber-100/40 blur-3xl"></div>
+  </div>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-gray-100">
     <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#" class="font-serif-display font-bold text-lg text-[#132a25]">Stephie Morene</a>
+      <a href="#" class="font-serif-display font-bold text-lg text-[#132a25] flex items-center gap-2 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#0f5c4c] group-hover:scale-125 transition-transform"></span>
+        Stephie Morene
+      </a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
-        <a href="#capabilities" class="hover:text-[#0f5c4c]">Capabilities</a>
-        <a href="#case-studies" class="hover:text-[#0f5c4c]">Case Studies</a>
-        <a href="#experience" class="hover:text-[#0f5c4c]">Experience</a>
-        <a href="#awards" class="hover:text-[#0f5c4c]">Honors</a>
-        <a href="#contact" class="px-4 py-2 rounded-full bg-[#132a25] text-white hover:bg-[#0f5c4c] transition">Contact</a>
+        <a href="#capabilities" class="hover:text-[#0f5c4c] transition">Capabilities</a>
+        <a href="#case-studies" class="hover:text-[#0f5c4c] transition">Case Studies</a>
+        <a href="#experience" class="hover:text-[#0f5c4c] transition">Experience</a>
+        <a href="#awards" class="hover:text-[#0f5c4c] transition">Honors</a>
+        <a href="https://wa.me" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-full bg-[#132a25] text-white hover:bg-[#0f5c4c] hover:scale-105 transition-all shadow-sm">
+          Let's Talk
+        </a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-6 py-12 space-y-20">
+  <main class="max-w-5xl mx-auto px-6 py-12 space-y-24">
 
     <!-- Hero Section -->
-    <section class="space-y-8">
-      <div class="inline-block px-4 py-1.5 rounded-full border border-gray-200 bg-gray-50/60 text-xs font-semibold tracking-wider uppercase text-[#7c5c2b]">
+    <section class="space-y-8 pt-2">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-200/80 bg-amber-50/70 text-xs font-semibold tracking-wider uppercase text-[#7c5c2b]">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
         6+ Years of Digital Marketing &amp; Partnership Growth
       </div>
 
@@ -44,7 +142,8 @@
           Stephie Morene Niyomwungere
         </h1>
         <p class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#6f5727] leading-snug">
-          Helping businesses turn their marketing spend into a profitable growth engine.
+          Helping businesses turn their marketing spend into a
+          <span class="underline decoration-emerald-400/70 decoration-4 underline-offset-4">profitable growth engine.</span>
         </p>
       </div>
 
@@ -52,54 +151,82 @@
         Commercial Growth Leader and former Digital Marketing Strategist at Google with a proven track record of managing <strong class="text-gray-900">$5M+ annual digital advertising portfolios</strong> and building enterprise growth strategies at CDW. Experienced in coaching and mentoring 18+ professionals, designing international sales onboarding programs, and driving measurable, transformational revenue growth for 50+ lead-generation and e-commerce brands across diverse industries in the United States, United Kingdom, Europe, and Australia.
       </p>
 
-      <!-- 4 Metric Highlights -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-        <div class="card-border p-7 space-y-2 shadow-sm">
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://wa.me" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0f5c4c] text-white font-semibold text-sm hover:bg-[#132a25] hover:-translate-y-0.5 transition-all shadow-md">
+          <span>Chat on WhatsApp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#case-studies"
+           class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-gray-300 bg-white text-gray-800 font-semibold text-sm hover:border-[#0f5c4c] hover:text-[#0f5c4c] hover:-translate-y-0.5 transition-all">
+          Explore Verified Results
+        </a>
+      </div>
+
+      <!-- 4 Animated Metric Highlights -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+        <div class="interactive-card p-7 space-y-2 reveal">
           <p class="text-xs font-bold uppercase tracking-wider text-[#0f5c4c]">Peak Verified Client Growth</p>
-          <p class="font-serif-display text-4xl font-bold text-[#0f5c4c]">Up to +1,115%</p>
+          <p class="font-serif-display text-4xl sm:text-5xl font-bold text-[#0f5c4c]">
+            Up to +<span class="counter" data-target="1115">0</span>%
+          </p>
           <p class="text-sm text-gray-600 leading-relaxed">
             Qualified lead volume surge while cutting Customer Acquisition Cost by 56% via data-backed Google Ads and Artificial Intelligence strategy.
           </p>
         </div>
 
-        <div class="card-border p-7 space-y-2 shadow-sm">
+        <div class="interactive-card p-7 space-y-2 reveal">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">B2B Turnaround</p>
-          <p class="font-serif-display text-4xl font-bold text-[#132a25]">+100% Net Profit</p>
+          <p class="font-serif-display text-4xl sm:text-5xl font-bold text-[#132a25]">
+            +<span class="counter" data-target="100">0</span>% Net Profit
+          </p>
           <p class="text-sm text-gray-600 leading-relaxed">
             Cut B2B Customer Acquisition Cost by 58%, lifted conversion rates 2.7x, and doubled net profit contribution within a single quarter.
           </p>
         </div>
 
-        <div class="card-border p-7 space-y-2 shadow-sm">
+        <div class="interactive-card p-7 space-y-2 reveal">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Scaled Profitably Globally</p>
-          <p class="font-serif-display text-4xl font-bold text-[#132a25]">50+ Brands</p>
+          <p class="font-serif-display text-4xl sm:text-5xl font-bold text-[#132a25]">
+            <span class="counter" data-target="50">0</span>+ Brands
+          </p>
           <p class="text-sm text-gray-600 leading-relaxed">
             Managed $5M+ annual ad portfolios across the US, UK, Europe &amp; Australia, driving 600%–1,006% YoY launch growth.
           </p>
         </div>
 
-        <div class="card-border p-7 space-y-2 shadow-sm">
+        <div class="interactive-card p-7 space-y-2 reveal">
           <p class="text-xs font-bold uppercase tracking-wider text-[#0f5c4c]">People Leadership</p>
-          <p class="font-serif-display text-4xl font-bold text-[#132a25]">18+ Professionals</p>
+          <p class="font-serif-display text-4xl sm:text-5xl font-bold text-[#132a25]">
+            <span class="counter" data-target="18">0</span>+ Professionals
+          </p>
           <p class="text-sm text-gray-600 leading-relaxed">
             Coached and mentored 18+ different professionals across sales enablement, onboarding, and Objectives and Key Results (OKR) coaching, directly contributing to 10% year-over-year growth for the United States &amp; Mexico sales team at Google.
           </p>
         </div>
       </div>
 
-      <!-- Summary Ribbon -->
-      <div class="card-border p-5 bg-gray-50/70 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-gray-800">
-        <div>• $5M+ Annual Ad Portfolio Managed</div>
-        <div>• 600%–1,006% YoY Launch Growth</div>
-        <div>• Top 1% of 200+ CDW Interns — CEO Presentation</div>
-        <div>• French, English, Kirundi (Proficient) · Swahili (Int.)</div>
+      <!-- Continuous Moving Ticker Ribbon -->
+      <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white py-3.5 shadow-sm">
+        <div class="animate-marquee gap-8 text-sm font-semibold text-[#132a25] items-center">
+          <span class="px-3">✦ $5M+ Annual Ad Portfolio Managed</span>
+          <span class="px-3 text-[#0f5c4c]">✦ 600%–1,006% YoY Launch Growth</span>
+          <span class="px-3 text-[#7c5c2b]">✦ Top 1% of 200+ CDW Interns — CEO Presentation</span>
+          <span class="px-3">✦ French, English, Kirundi (Proficient) · Swahili (Int.)</span>
+          <span class="px-3 text-[#0f5c4c]">✦ 2nd Place US — Google World Class Sales</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="px-3">✦ $5M+ Annual Ad Portfolio Managed</span>
+          <span class="px-3 text-[#0f5c4c]">✦ 600%–1,006% YoY Launch Growth</span>
+          <span class="px-3 text-[#7c5c2b]">✦ Top 1% of 200+ CDW Interns — CEO Presentation</span>
+          <span class="px-3">✦ French, English, Kirundi (Proficient) · Swahili (Int.)</span>
+          <span class="px-3 text-[#0f5c4c]">✦ 2nd Place US — Google World Class Sales</span>
+        </div>
       </div>
     </section>
 
-    <hr class="border-gray-200" />
-
     <!-- Core Capabilities -->
-    <section id="capabilities" class="space-y-8">
+    <section id="capabilities" class="space-y-8 reveal">
       <div class="space-y-3">
         <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Core Leadership Capabilities &amp; Growth Skills</p>
         <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">Strategic Skills Built to Drive Measurable Revenue</h2>
@@ -108,51 +235,54 @@
         </p>
       </div>
 
-      <div class="space-y-6">
-        <div class="card-border p-7 space-y-4">
-          <div class="flex items-baseline gap-3">
-            <span class="font-serif-display text-sm text-gray-400 font-bold">01</span>
-            <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Commercial Revenue, Paid Advertising &amp; Go-to-Market Strategy</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="interactive-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-full bg-emerald-50 text-[#0f5c4c] font-serif-display font-bold flex items-center justify-center text-sm">01</span>
+            <span class="text-xs font-semibold text-[#0f5c4c]">Revenue &amp; GTM</span>
           </div>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Commercial Revenue, Paid Advertising &amp; Go-to-Market Strategy</h3>
           <p class="text-sm text-gray-600 leading-relaxed">
             Advising C-level executives and agencies on full-funnel digital expansion across <strong class="text-gray-900">$5M+ annual portfolios</strong>, achieving <strong class="text-[#0f5c4c]">600%–1,006% year-over-year growth</strong> on cross-channel launch projects and winning <strong class="text-gray-900">2nd Place out of 40+ United States sellers</strong> in Google World Class Sales.
           </p>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap gap-2 pt-1">
             <span class="pill-tag">Paid Advertising (Google &amp; Meta)</span>
             <span class="pill-tag">Go-to-Market Strategy</span>
-            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/40">Profit-Led Scaling</span>
+            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/50">Profit-Led Scaling</span>
             <span class="pill-tag">AI &amp; Smart Bidding</span>
             <span class="pill-tag">Executive Pitching</span>
           </div>
         </div>
 
-        <div class="card-border p-7 space-y-4">
-          <div class="flex items-baseline gap-3">
-            <span class="font-serif-display text-sm text-gray-400 font-bold">02</span>
-            <h3 class="font-serif-display text-xl font-bold text-[#132a25]">AI, Automation, CRM &amp; Conversion Analytics</h3>
+        <div class="interactive-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-full bg-amber-50 text-[#7c5c2b] font-serif-display font-bold flex items-center justify-center text-sm">02</span>
+            <span class="text-xs font-semibold text-[#7c5c2b]">AI &amp; Systems</span>
           </div>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">AI, Automation, CRM &amp; Conversion Analytics</h3>
           <p class="text-sm text-gray-600 leading-relaxed">
             Turning website leads into verified closed revenue by auditing and rebuilding conversion tracking, connecting CRM and offline revenue data directly to ad platforms, and replacing manual campaign management with automated, privacy-compliant acquisition systems.
           </p>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap gap-2 pt-1">
             <span class="pill-tag">CRM-to-Ads Integration</span>
             <span class="pill-tag">Cross-Device Tracking</span>
-            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/40">Marketing Automation</span>
+            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/50">Marketing Automation</span>
             <span class="pill-tag">SEO &amp; AI Visibility</span>
             <span class="pill-tag">Conversion Analytics</span>
           </div>
         </div>
 
-        <div class="card-border p-7 space-y-4">
-          <div class="flex items-baseline gap-3">
-            <span class="font-serif-display text-sm text-gray-400 font-bold">03</span>
-            <h3 class="font-serif-display text-xl font-bold text-[#132a25]">People Leadership, Sales Coaching &amp; Team Enablement</h3>
+        <div class="interactive-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-full bg-emerald-50 text-[#0f5c4c] font-serif-display font-bold flex items-center justify-center text-sm">03</span>
+            <span class="text-xs font-semibold text-[#0f5c4c]">Coaching &amp; OKRs</span>
           </div>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">People Leadership, Sales Coaching &amp; Team Enablement</h3>
           <p class="text-sm text-gray-600 leading-relaxed">
             Coached and mentored <strong class="text-gray-900">18+ different professionals</strong> across sales enablement, onboarding, and performance coaching—analyzing product adoption data and Objectives and Key Results to drive <strong class="text-[#0f5c4c]">10% year-over-year revenue growth</strong> for the United States &amp; Mexico sales team at Google.
           </p>
-          <div class="flex flex-wrap gap-2">
-            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/40">Sales &amp; Marketing Training</span>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/50">Sales &amp; Marketing Training</span>
             <span class="pill-tag">Team Coaching (18+ Pros)</span>
             <span class="pill-tag">OKR Performance Analysis</span>
             <span class="pill-tag">Sales Onboarding Design</span>
@@ -160,17 +290,18 @@
           </div>
         </div>
 
-        <div class="card-border p-7 space-y-4">
-          <div class="flex items-baseline gap-3">
-            <span class="font-serif-display text-sm text-gray-400 font-bold">04</span>
-            <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Brand Strategy, Venture Founding &amp; Enterprise Partnerships</h3>
+        <div class="interactive-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-full bg-amber-50 text-[#7c5c2b] font-serif-display font-bold flex items-center justify-center text-sm">04</span>
+            <span class="text-xs font-semibold text-[#7c5c2b]">Ventures &amp; Strategy</span>
           </div>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Brand Strategy, Venture Founding &amp; Enterprise Partnerships</h3>
           <p class="text-sm text-gray-600 leading-relaxed">
             Founded and directed Millikin Tabor Consulting (leading 9 consultants), directed multimedia campaigns at Millikin Tabor School of Business (<strong class="text-[#0f5c4c]">+30% event attendance, +10% month-over-month social growth</strong>), served as Black Googler Network Blocc Captain in New York, and selected out of 200+ North American interns to present a Fortune 500 partnership strategy directly to <strong class="text-gray-900">CDW CEO Chris Leahy</strong>.
           </p>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap gap-2 pt-1">
             <span class="pill-tag">Brand Strategy</span>
-            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/40">Enterprise Partnerships</span>
+            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/50">Enterprise Partnerships</span>
             <span class="pill-tag">Multimedia Direction</span>
             <span class="pill-tag">Fortune 500 Strategy</span>
             <span class="pill-tag">Cross-Cultural Leadership</span>
@@ -180,40 +311,40 @@
     </section>
 
     <!-- Partner Value Proposition -->
-    <section class="space-y-8">
+    <section class="space-y-8 reveal">
       <div class="space-y-3">
         <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Partner Value Proposition</p>
         <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">What This Means for Your Business</h2>
         <p class="text-gray-600">Translating enterprise-tested strategy, paid media rigor, and modern automation into measurable commercial growth.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="card-border p-6 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="interactive-card p-6 space-y-2.5">
           <span class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Brand Strategy</span>
           <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Strong Brand Recognition</h3>
           <p class="text-sm text-gray-600 leading-relaxed">Build lasting market authority and clear positioning through effective brand strategy that sets your business apart across every digital channel.</p>
         </div>
 
-        <div class="card-border p-6 space-y-3">
+        <div class="interactive-card p-6 space-y-2.5">
           <span class="text-xs font-bold uppercase tracking-wider text-[#0f5c4c]">Paid Advertising</span>
           <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Grow Faster &amp; Profitably Through Paid Ads</h3>
           <p class="text-sm text-gray-600 leading-relaxed">Get real commercial results, never vanity metrics. Every Google Ads and cross-channel campaign is calibrated around net profit and lower Customer Acquisition Cost.</p>
         </div>
 
-        <div class="card-border p-6 space-y-3">
+        <div class="interactive-card p-6 space-y-2.5">
           <span class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">CRM &amp; Automation</span>
           <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Smart Marketing Automation &amp; CRM</h3>
           <p class="text-sm text-gray-600 leading-relaxed">Turn prospects into clients seamlessly: connect your Customer Relationship Management (CRM) system, maintain ongoing customer engagement, and dramatically reduce manual work.</p>
         </div>
 
-        <div class="card-border p-6 space-y-3">
+        <div class="interactive-card p-6 space-y-2.5">
           <span class="text-xs font-bold uppercase tracking-wider text-[#0f5c4c]">SEO &amp; AI Visibility</span>
           <h3 class="font-serif-display text-xl font-bold text-[#132a25]">SEO &amp; AI Visibility</h3>
           <p class="text-sm text-gray-600 leading-relaxed">Strengthen Search Engine Optimization (SEO), Artificial Intelligence search discoverability, and landing page conversion paths so high-intent website visitors convert into loyal, repeat customers.</p>
         </div>
       </div>
 
-      <div class="card-border p-7 space-y-4">
+      <div class="interactive-card p-7 space-y-4 bg-gradient-to-br from-white to-emerald-50/40">
         <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Team Enablement &amp; Upskilling</p>
         <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">Professional Training for Sales &amp; Marketing Teams</h3>
         <p class="text-sm text-gray-600 leading-relaxed">
@@ -227,112 +358,118 @@
       </div>
     </section>
 
-    <hr class="border-gray-200" />
-
-    <!-- Verified Client Outcomes & Interactive Bar Chart -->
-    <section id="case-studies" class="space-y-8">
+    <!-- Verified Client Outcomes & Animated Bar Chart -->
+    <section id="case-studies" class="space-y-8 reveal">
       <div class="space-y-3">
         <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Verified Client Outcomes</p>
         <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">Profit-Led Growth Across Industries</h2>
-        <p class="text-sm text-gray-600 border-l-4 border-[#132a25] pl-4 py-1">
+        <p class="text-sm text-gray-600 border-l-4 border-[#0f5c4c] pl-4 py-1">
           Selected performance transformations led across Google-managed and agency portfolios in North America, the UK, Europe, and Australia. Client names are anonymized to protect commercial confidentiality.
         </p>
       </div>
 
-      <!-- Interactive Portfolio Chart -->
-      <div class="card-border p-6 sm:p-8 space-y-5 bg-gray-50/40">
+      <!-- Interactive Animated Bar Chart -->
+      <div id="chart-container" class="interactive-card p-6 sm:p-8 space-y-5 bg-white">
         <div>
           <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Verified Growth Across Anonymized Client Portfolio</h3>
           <p class="text-xs text-gray-500 mt-1">Click any bar to jump directly to that case study · Visually scaled from +12% to +1,115%</p>
         </div>
 
-        <div class="space-y-3 text-xs sm:text-sm">
+        <div class="space-y-3.5 text-xs sm:text-sm">
           <a href="#cs-1" class="block group">
             <div class="flex justify-between font-medium mb-1">
-              <span class="group-hover:text-[#0f5c4c]">Home &amp; Pool Services (US)</span>
+              <span class="group-hover:text-[#0f5c4c] transition">Home &amp; Pool Services (US)</span>
               <span class="font-bold text-[#0f5c4c]">+1,115% Qualified Leads</span>
             </div>
-            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div class="bg-[#132a25] h-3 rounded-full transition-all group-hover:bg-[#0f5c4c]" style="width: 100%"></div>
+            <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
+              <div class="bar-fill bg-[#132a25] h-3.5 rounded-full group-hover:bg-[#0f5c4c]" data-width="100%"></div>
             </div>
           </a>
 
           <a href="#cs-3" class="block group">
             <div class="flex justify-between font-medium mb-1">
-              <span class="group-hover:text-[#0f5c4c]">Automotive Dealer (UK)</span>
+              <span class="group-hover:text-[#0f5c4c] transition">Automotive Dealer (UK)</span>
               <span class="font-bold text-[#0f5c4c]">+224% Qualified Leads</span>
             </div>
-            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div class="bg-[#0f5c4c] h-3 rounded-full" style="width: 68%"></div>
+            <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
+              <div class="bar-fill bg-[#0f5c4c] h-3.5 rounded-full" data-width="68%"></div>
             </div>
           </a>
 
           <a href="#cs-6" class="block group">
             <div class="flex justify-between font-medium mb-1">
-              <span class="group-hover:text-[#0f5c4c]">E-Commerce Retail (UK)</span>
+              <span class="group-hover:text-[#0f5c4c] transition">E-Commerce Retail (UK)</span>
               <span class="font-bold text-[#9a6b21]">+175% Sales Volume</span>
             </div>
-            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div class="bg-[#9a6b21] h-3 rounded-full" style="width: 58%"></div>
+            <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
+              <div class="bar-fill bg-[#9a6b21] h-3.5 rounded-full" data-width="58%"></div>
             </div>
           </a>
 
           <a href="#cs-7" class="block group">
             <div class="flex justify-between font-medium mb-1">
-              <span class="group-hover:text-[#0f5c4c]">B2B Commercial Turnaround (UK &amp; EU)</span>
+              <span class="group-hover:text-[#0f5c4c] transition">B2B Commercial Turnaround (UK &amp; EU)</span>
               <span class="font-bold text-[#0f5c4c]">+100% Net Profit</span>
             </div>
-            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div class="bg-[#0f5c4c] h-3 rounded-full" style="width: 48%"></div>
+            <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
+              <div class="bar-fill bg-[#0f5c4c] h-3.5 rounded-full" data-width="48%"></div>
             </div>
           </a>
 
           <a href="#cs-2" class="block group">
             <div class="flex justify-between font-medium mb-1">
-              <span class="group-hover:text-[#0f5c4c]">Banking &amp; Credit Union (US)</span>
+              <span class="group-hover:text-[#0f5c4c] transition">Banking &amp; Credit Union (US)</span>
               <span class="font-bold text-[#132a25]">+85% New Applications</span>
             </div>
-            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div class="bg-[#132a25] h-3 rounded-full" style="width: 42%"></div>
+            <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
+              <div class="bar-fill bg-[#132a25] h-3.5 rounded-full" data-width="42%"></div>
             </div>
           </a>
 
           <a href="#cs-6" class="block group">
             <div class="flex justify-between font-medium mb-1">
-              <span class="group-hover:text-[#0f5c4c]">E-Commerce Wellness (US)</span>
+              <span class="group-hover:text-[#0f5c4c] transition">E-Commerce Wellness (US)</span>
               <span class="font-bold text-[#9a6b21]">+77% Weekly Orders</span>
             </div>
-            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div class="bg-[#9a6b21] h-3 rounded-full" style="width: 38%"></div>
+            <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
+              <div class="bar-fill bg-[#9a6b21] h-3.5 rounded-full" data-width="38%"></div>
             </div>
           </a>
 
           <a href="#cs-5" class="block group">
             <div class="flex justify-between font-medium mb-1">
-              <span class="group-hover:text-[#0f5c4c]">B2B Global Events (US Expansion)</span>
+              <span class="group-hover:text-[#0f5c4c] transition">B2B Global Events (US Expansion)</span>
               <span class="font-bold text-[#132a25]">+14% Attributed Revenue</span>
             </div>
-            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div class="bg-[#132a25] h-3 rounded-full" style="width: 24%"></div>
+            <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
+              <div class="bar-fill bg-[#132a25] h-3.5 rounded-full" data-width="24%"></div>
             </div>
           </a>
 
           <a href="#cs-4" class="block group">
             <div class="flex justify-between font-medium mb-1">
-              <span class="group-hover:text-[#0f5c4c]">Corporate Training (UK)</span>
+              <span class="group-hover:text-[#0f5c4c] transition">Corporate Training (UK)</span>
               <span class="font-bold text-[#0f5c4c]">+12% Course Revenue (90 Days)</span>
             </div>
-            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div class="bg-[#0f5c4c] h-3 rounded-full" style="width: 20%"></div>
+            <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
+              <div class="bar-fill bg-[#0f5c4c] h-3.5 rounded-full" data-width="20%"></div>
             </div>
           </a>
         </div>
       </div>
 
+      <!-- Interactive Filter Pills for Case Studies -->
+      <div class="flex flex-wrap items-center gap-2 pt-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-400 mr-2">Filter Studies:</span>
+        <button onclick="filterStudies('all', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#132a25] text-white transition">All (7)</button>
+        <button onclick="filterStudies('us', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-gray-200 text-gray-700 hover:border-[#0f5c4c] transition">United States</button>
+        <button onclick="filterStudies('uk', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-gray-200 text-gray-700 hover:border-[#0f5c4c] transition">UK &amp; Europe</button>
+        <button onclick="filterStudies('b2b', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-gray-200 text-gray-700 hover:border-[#0f5c4c] transition">B2B &amp; Enterprise</button>
+      </div>
+
       <!-- Case Studies List -->
       <div class="space-y-6">
-        <!-- CS 01 -->
-        <article id="cs-1" class="card-border p-7 space-y-4 scroll-mt-24">
+        <article id="cs-1" data-tags="us" class="case-card interactive-card p-7 space-y-4 scroll-mt-24">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 01 · Home &amp; Pool Services · United States</p>
           <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">+1,115% Qualified Lead Volume While Cutting Customer Acquisition Cost (CAC) by 56%</h3>
           <div class="flex flex-wrap gap-2">
@@ -347,8 +484,7 @@
           </div>
         </article>
 
-        <!-- CS 02 -->
-        <article id="cs-2" class="card-border p-7 space-y-4 scroll-mt-24">
+        <article id="cs-2" data-tags="us" class="case-card interactive-card p-7 space-y-4 scroll-mt-24">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 02 · Banking &amp; Credit Union · United States</p>
           <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">+85% New Member Applications &amp; 50% Lower Customer Acquisition Cost (CAC)</h3>
           <div class="flex flex-wrap gap-2">
@@ -363,8 +499,7 @@
           </div>
         </article>
 
-        <!-- CS 03 -->
-        <article id="cs-3" class="card-border p-7 space-y-4 scroll-mt-24">
+        <article id="cs-3" data-tags="uk" class="case-card interactive-card p-7 space-y-4 scroll-mt-24">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 03 · Automotive &amp; Online Vehicle Dealer · United Kingdom</p>
           <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">+224% Qualified Customer Leads &amp; 53% Lower Customer Acquisition Cost (CAC) Week-over-Week</h3>
           <div class="flex flex-wrap gap-2">
@@ -379,8 +514,7 @@
           </div>
         </article>
 
-        <!-- CS 04 -->
-        <article id="cs-4" class="card-border p-7 space-y-4 scroll-mt-24">
+        <article id="cs-4" data-tags="uk b2b" class="case-card interactive-card p-7 space-y-4 scroll-mt-24">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 04 · Corporate &amp; Professional Training · United Kingdom</p>
           <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">Full CRM Integration, Cross-Device Tracking &amp; +12% Course Revenue</h3>
           <div class="flex flex-wrap gap-2">
@@ -395,8 +529,7 @@
           </div>
         </article>
 
-        <!-- CS 05 -->
-        <article id="cs-5" class="card-border p-7 space-y-4 scroll-mt-24">
+        <article id="cs-5" data-tags="us b2b" class="case-card interactive-card p-7 space-y-4 scroll-mt-24">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 05 · B2B Enterprise &amp; Global Events · US Market Expansion</p>
           <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">US Market Expansion &amp; Offline CRM Revenue Tracking (+14% Revenue)</h3>
           <div class="flex flex-wrap gap-2">
@@ -412,8 +545,7 @@
           </div>
         </article>
 
-        <!-- CS 06 -->
-        <article id="cs-6" class="card-border p-7 space-y-4 scroll-mt-24">
+        <article id="cs-6" data-tags="us uk" class="case-card interactive-card p-7 space-y-4 scroll-mt-24">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 06 · E-Commerce &amp; Direct-to-Consumer · United States &amp; United Kingdom</p>
           <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">+77% Weekly E-Commerce Orders &amp; +175% Sales Lift via Profit-Led Strategy</h3>
           <div class="flex flex-wrap gap-2">
@@ -428,8 +560,7 @@
           </div>
         </article>
 
-        <!-- CS 07 -->
-        <article id="cs-7" class="card-border p-7 space-y-4 scroll-mt-24">
+        <article id="cs-7" data-tags="uk b2b" class="case-card interactive-card p-7 space-y-4 scroll-mt-24">
           <div class="flex flex-wrap justify-between items-center gap-2">
             <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 07 · B2B Commercial Turnaround · United Kingdom &amp; Europe</p>
             <span class="text-xs font-bold text-[#0f5c4c]">+100% Net Profit Contribution</span>
@@ -450,17 +581,16 @@
       </div>
     </section>
 
-    <hr class="border-gray-200" />
-
     <!-- Career Progression -->
-    <section id="experience" class="space-y-8">
+    <section id="experience" class="space-y-8 reveal">
       <div class="space-y-2">
         <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Career Progression</p>
         <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">Professional Career &amp; Leadership</h2>
       </div>
 
-      <div class="space-y-6">
-        <div class="card-border p-7 space-y-3">
+      <div class="space-y-6 border-l-2 border-emerald-200 pl-6 ml-2">
+        <div class="interactive-card p-7 space-y-3 relative">
+          <span class="absolute -left-[33px] top-8 w-4 h-4 rounded-full bg-[#0f5c4c] ring-4 ring-white"></span>
           <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
             <div>
               <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Digital Marketing Strategist &amp; Account Strategist, Google Customer Solutions</h3>
@@ -477,7 +607,8 @@
           </ul>
         </div>
 
-        <div class="card-border p-7 space-y-2">
+        <div class="interactive-card p-7 space-y-2 relative">
+          <span class="absolute -left-[33px] top-8 w-4 h-4 rounded-full bg-[#7c5c2b] ring-4 ring-white"></span>
           <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
             <div>
               <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Black Googler Network — Employee Resource Group Blocc Captain</h3>
@@ -490,7 +621,8 @@
           </ul>
         </div>
 
-        <div class="card-border p-7 space-y-2">
+        <div class="interactive-card p-7 space-y-2 relative">
+          <span class="absolute -left-[33px] top-8 w-4 h-4 rounded-full bg-gray-300 ring-4 ring-white"></span>
           <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
             <div>
               <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Marketing &amp; Business Development Intern</h3>
@@ -503,7 +635,8 @@
           </ul>
         </div>
 
-        <div class="card-border p-7 space-y-2">
+        <div class="interactive-card p-7 space-y-2 relative">
+          <span class="absolute -left-[33px] top-8 w-4 h-4 rounded-full bg-gray-300 ring-4 ring-white"></span>
           <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
             <div>
               <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Technical Sales Intern</h3>
@@ -517,7 +650,8 @@
           </ul>
         </div>
 
-        <div class="card-border p-7 space-y-2">
+        <div class="interactive-card p-7 space-y-2 relative">
+          <span class="absolute -left-[33px] top-8 w-4 h-4 rounded-full bg-gray-300 ring-4 ring-white"></span>
           <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
             <div>
               <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Founder, Marketing Director &amp; Senior Consultant</h3>
@@ -530,7 +664,8 @@
           </ul>
         </div>
 
-        <div class="card-border p-7 space-y-2">
+        <div class="interactive-card p-7 space-y-2 relative">
+          <span class="absolute -left-[33px] top-8 w-4 h-4 rounded-full bg-gray-300 ring-4 ring-white"></span>
           <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
             <div>
               <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Marketing Manager</h3>
@@ -543,7 +678,8 @@
           </ul>
         </div>
 
-        <div class="card-border p-7 space-y-2">
+        <div class="interactive-card p-7 space-y-2 relative">
+          <span class="absolute -left-[33px] top-8 w-4 h-4 rounded-full bg-gray-300 ring-4 ring-white"></span>
           <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
             <div>
               <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Economics Tutor &amp; Residential Academic Peer Mentor</h3>
@@ -558,17 +694,15 @@
       </div>
     </section>
 
-    <hr class="border-gray-200" />
-
     <!-- Honors, Education & Languages -->
-    <section id="awards" class="space-y-8">
+    <section id="awards" class="space-y-8 reveal">
       <div class="space-y-2">
         <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Honors &amp; Qualifications</p>
         <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">Awards, Honors &amp; Credentials</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="card-border p-6 space-y-2">
+        <div class="interactive-card p-6 space-y-2">
           <div class="flex justify-between text-xs font-bold uppercase">
             <span class="text-[#7c5c2b]">2nd Place United States</span>
             <span class="text-gray-400">Professional</span>
@@ -578,7 +712,7 @@
           <p class="text-xs text-gray-400 pt-1">Google Customer Solutions</p>
         </div>
 
-        <div class="card-border p-6 space-y-2">
+        <div class="interactive-card p-6 space-y-2">
           <div class="flex justify-between text-xs font-bold uppercase">
             <span class="text-[#0f5c4c]">6+ Awards</span>
             <span class="text-gray-400">Professional</span>
@@ -588,7 +722,7 @@
           <p class="text-xs text-gray-400 pt-1">Google · Peer &amp; Leadership Recognition</p>
         </div>
 
-        <div class="card-border p-6 space-y-2">
+        <div class="interactive-card p-6 space-y-2">
           <div class="flex justify-between text-xs font-bold uppercase">
             <span class="text-[#7c5c2b]">Top 1% of 200+ Interns</span>
             <span class="text-gray-400">Professional</span>
@@ -598,7 +732,7 @@
           <p class="text-xs text-gray-400 pt-1">CDW Corporation · Summer 2022</p>
         </div>
 
-        <div class="card-border p-6 space-y-2">
+        <div class="interactive-card p-6 space-y-2">
           <div class="flex justify-between text-xs font-bold uppercase">
             <span class="text-[#7c5c2b]">Senior Marketing Honor</span>
             <span class="text-gray-400">Academic</span>
@@ -608,7 +742,7 @@
           <p class="text-xs text-gray-400 pt-1">Millikin University · April 27, 2023</p>
         </div>
 
-        <div class="card-border p-6 space-y-2">
+        <div class="interactive-card p-6 space-y-2">
           <div class="flex justify-between text-xs font-bold uppercase">
             <span class="text-[#7c5c2b]">Class Distinction</span>
             <span class="text-gray-400">Academic</span>
@@ -618,7 +752,7 @@
           <p class="text-xs text-gray-400 pt-1">Tabor School of Business · 2021–2022</p>
         </div>
 
-        <div class="card-border p-6 space-y-2">
+        <div class="interactive-card p-6 space-y-2">
           <div class="flex justify-between text-xs font-bold uppercase">
             <span class="text-[#0f5c4c]">National Honor Society</span>
             <span class="text-gray-400">Academic</span>
@@ -631,7 +765,7 @@
 
       <!-- Education, Certifications & Languages -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="card-border p-7 space-y-4">
+        <div class="interactive-card p-7 space-y-4">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Education &amp; Certifications</p>
           <div>
             <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Millikin University</h3>
@@ -650,60 +784,7 @@
           </ul>
         </div>
 
-        <div class="card-border p-7 space-y-4">
+        <div class="interactive-card p-7 space-y-4">
           <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Languages</p>
           <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Multilingual Proficiency</h3>
-          <div class="divide-y divide-gray-100 text-sm">
-            <div class="py-3 flex justify-between"><span class="font-medium">French</span><span class="text-xs font-bold tracking-wider text-[#132a25]">PROFICIENT</span></div>
-            <div class="py-3 flex justify-between"><span class="font-medium">English</span><span class="text-xs font-bold tracking-wider text-[#132a25]">PROFICIENT</span></div>
-            <div class="py-3 flex justify-between"><span class="font-medium">Kirundi</span><span class="text-xs font-bold tracking-wider text-[#132a25]">PROFICIENT</span></div>
-            <div class="py-3 flex justify-between"><span class="font-medium">Swahili</span><span class="text-xs font-bold tracking-wider text-[#7c5c2b]">INTERMEDIATE</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="border-gray-200" />
-
-    <!-- Contact Section -->
-    <section id="contact" class="card-border p-8 sm:p-10 bg-[#132a25] text-white space-y-6">
-      <div class="space-y-2">
-        <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Start the Conversation</p>
-        <h2 class="text-3xl sm:text-4xl font-bold">Let's Build Your Next Profitable Growth Engine</h2>
-        <p class="text-sm sm:text-base text-gray-300 max-w-2xl">
-          Agencies, financial institutions, healthcare providers, and growth-focused enterprises partner with Stephie Morene on commercial strategy, execution, and hands-on team training.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2 text-sm">
-        <div>
-          <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">Email</p>
-          <a href="mailto:contactus@moreneconsulting.com" class="hover:underline font-medium">
-            contactus@moreneconsulting.com
-          </a>
-        </div>
-
-        <div>
-          <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">WhatsApp</p>
-          <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-medium text-emerald-200 hover:text-white underline">
-            +353 870395175 (Message on WhatsApp)
-          </a>
-        </div>
-
-        <div>
-          <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">Direct Phone</p>
-          <p class="font-medium"><a href="tel:+353870395175" class="hover:underline">+353 870395175</a></p>
-          <p class="font-medium"><a href="tel:+2250566842033" class="hover:underline">+225 0566842033</a></p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="max-w-5xl mx-auto px-6 py-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-    <p>© 2026 Stephie Morene Niyomwungere. All rights reserved.</p>
-    <p>French, English, Kirundi (Proficient) · Swahili (Intermediate)</p>
-  </footer>
-
-</body>
-</html>
+          <div class="divide-y divide-
