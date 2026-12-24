@@ -1,647 +1,709 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stephie Morene Niyomwungere | Portfolio Croissance Commerciale &amp; Direction</title>
+  <title>Stephie Morene Niyomwungere | Commercial Growth & Leadership Portfolio</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #fcfcfa;
-      --border: #e5e7e6;
-      --ink: #111827;
-      --muted: #4b5563;
-      --teal: #0f5c59;
-      --teal-soft: #eef6f5;
-      --olive: #6e5a1d;
-      --olive-soft: #f7f4e9;
-      --coral: #d96b43;
-      --navy: #0c1f33;
-      --radius: 18px;
-      --shadow: 0 10px 28px rgba(12, 31, 51, 0.07);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 8% 4%, rgba(238, 246, 245, 0.85), transparent 34%),
-        radial-gradient(circle at 92% 12%, rgba(247, 244, 233, 0.85), transparent 30%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-    }
-
-    .sticky-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 700;
-      font-size: 1.06rem;
-      color: var(--navy);
-      text-decoration: none;
-    }
-
-    .topbar-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .topbar nav { display: flex; gap: 15px; flex-wrap: wrap; align-items: center; }
-    .topbar nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-    .topbar nav a:hover { color: var(--teal); }
-
-    .lang-toggle {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      background: var(--surface);
-    }
-    .lang-toggle button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-toggle button.active { background: var(--navy); color: #fff; }
-
-    .container { max-width: 1040px; margin: 0 auto; padding: 44px 24px 84px; }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 38px;
-      align-items: center;
-    }
-
-    .eyebrow-pill {
-      display: inline-block;
-      padding: 7px 15px;
-      border: 1px solid #e4dcc0;
-      border-radius: 999px;
-      background: var(--olive-soft);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--olive);
-      margin-bottom: 18px;
-    }
-
-    h1, h2, h3, .metric-value {
-      font-family: Georgia, "Times New Roman", serif;
-      letter-spacing: -0.015em;
-    }
-
-    h1 {
-      font-size: clamp(2.25rem, 4.4vw, 3.35rem);
-      line-height: 1.08;
-      color: var(--navy);
-      margin-bottom: 14px;
-    }
-
-    .hero-subtitle {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-      line-height: 1.32;
-      color: var(--olive);
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .hero-bio { font-size: 0.99rem; color: #374151; margin-bottom: 12px; }
-
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 11px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .btn-primary { background: var(--teal); color: #fff; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
-
-    .portrait-wrap {
-      position: relative;
-      padding: 10px;
-    }
-    .portrait-wrap::before {
-      content: "";
-      position: absolute;
-      inset: 18px 0 0 18px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #d7ebe8, #f3e8c8);
-      transform: rotate(2.5deg);
-      z-index: 0;
-    }
-
-    .photo-frame {
-      position: relative;
-      z-index: 1;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2px solid #fff;
-      background: linear-gradient(145deg, var(--navy), var(--teal));
-      box-shadow: var(--shadow);
-      aspect-ratio: 3 / 4;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .photo-frame img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .photo-caption {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 20px;
-      background: linear-gradient(to top, rgba(12, 31, 51, 0.86), rgba(12, 31, 51, 0));
-      color: #fff;
-    }
-    .photo-caption strong { display: block; font-size: 0.98rem; }
-    .photo-caption span { font-size: 0.8rem; opacity: 0.9; }
-
-    .ticker {
-      margin-top: 34px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: #fff;
-      padding: 10px 0;
-      box-shadow: var(--shadow);
-    }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      gap: 32px;
-      animation: marquee 24s linear infinite;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--navy);
-      padding-left: 24px;
-    }
-    .ticker:hover .ticker-track { animation-play-state: paused; }
-    .ticker-dot { color: var(--coral); }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    .kpi-grid, .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .three-col {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .kpi-grid { margin-top: 30px; }
-
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease;
-    }
-    .card:hover { transform: translateY(-3px); }
-
-    .media-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-    .playful-art {
-      height: 156px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .playful-art svg { width: 100%; height: 100%; display: block; }
-    .media-card-body {
-      padding: 20px 22px 24px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 10px;
-    }
-    .media-card-body .btn { margin-top: auto; align-self: flex-start; padding: 9px 15px; font-size: 0.84rem; }
-
-    .about-split {
-      display: grid;
-      grid-template-columns: 0.82fr 1.18fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .card-kicker, .section-eyebrow {
-      font-size: 0.71rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--olive);
-      margin-bottom: 6px;
-    }
-
-    .metric-value {
-      font-size: clamp(1.85rem, 3vw, 2.35rem);
-      line-height: 1.12;
-      color: var(--teal);
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-    .metric-value.navy { color: var(--navy); }
-    .card p { font-size: 0.93rem; color: var(--muted); }
-
-    section {
-      margin-top: 62px;
-      padding-top: 42px;
-      border-top: 1px solid var(--border);
-    }
-
-    h2 {
-      font-size: clamp(1.8rem, 3vw, 2.35rem);
-      line-height: 1.15;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-
-    .section-lead { font-size: 0.99rem; color: var(--muted); max-width: 740px; margin-bottom: 24px; }
-
-    .bar-list { display: grid; gap: 12px; }
-    .bar-row {
-      display: grid;
-      grid-template-columns: 230px 1fr 200px;
-      align-items: center;
-      gap: 14px;
-      font-size: 0.83rem;
-      padding: 5px 6px;
-      border-radius: 8px;
-    }
-    .bar-row:hover { background: var(--surface); }
-    .bar-label { text-align: right; font-weight: 600; color: #1f2937; }
-    .bar-track { height: 16px; background: #f3f4f6; border-radius: 6px; overflow: hidden; }
-    .bar-fill { display: block; height: 100%; border-radius: 6px; }
-    .bar-fill.navy { background: var(--navy); }
-    .bar-fill.teal { background: var(--teal); }
-    .bar-fill.olive { background: #a8790f; }
-    .bar-metric { font-weight: 700; color: var(--teal); }
-
-    .timeline { display: grid; gap: 18px; border-left: 2px solid var(--border); padding-left: 22px; }
-    .role-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
-    .role-date { font-size: 0.84rem; font-weight: 600; color: var(--navy); }
-    .role-org { font-size: 0.88rem; font-weight: 600; color: var(--olive); margin-bottom: 10px; }
-    .role-list { padding-left: 18px; display: grid; gap: 8px; font-size: 0.93rem; color: #374151; }
-
-    .booking-banner {
-      background: linear-gradient(135deg, var(--navy), var(--teal));
-      color: #fff;
-      border-radius: 22px;
-      padding: 34px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
-      align-items: center;
-    }
-    .booking-banner h2 { color: #fff; margin-bottom: 10px; }
-    .booking-banner p { color: rgba(255, 255, 255, 0.88); font-size: 0.96rem; }
-    .booking-actions { display: flex; flex-direction: column; gap: 10px; }
-    .booking-actions .btn-light { background: #fff; color: var(--navy); }
-    .booking-actions .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
-
-    footer {
-      margin-top: 52px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    html[lang="fr"] .lang-en { display: none !important; }
-    html[lang="en"] .lang-fr { display: none !important; }
-
-    @media (max-width: 820px) {
-      .hero-grid, .about-split, .kpi-grid, .two-col, .three-col, .booking-banner { grid-template-columns: 1fr; }
-      .bar-row { grid-template-columns: 1fr; gap: 6px; }
-      .bar-label { text-align: left; }
-    }
+    body { font-family: 'Inter', sans-serif; color: #182321; background-color: #ffffff; }
+    h1, h2, .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+    .pill-tag { border: 1px solid #e2e8f0; border-radius: 9999px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 500; background: #fff; }
+    .card-border { border: 1px solid #e5e7eb; border-radius: 1rem; background: #ffffff; }
   </style>
 </head>
-<body>
-  <header class="sticky-header">
-    <div class="topbar">
-      <a class="brand" href="#top">Stephie Morene</a>
-      <div class="topbar-right">
-        <nav aria-label="Navigation principale">
-          <a href="#collaborer"><span class="lang-fr">Collaborer</span><span class="lang-en">Work Together</span></a>
-          <a href="#apropos"><span class="lang-fr">À propos</span><span class="lang-en">About</span></a>
-          <a href="#etudes"><span class="lang-fr">Résultats</span><span class="lang-en">Results</span></a>
-          <a href="#contact"><span class="lang-fr">Réserver</span><span class="lang-en">Book a Call</span></a>
-        </nav>
-        <div class="lang-toggle" role="group" aria-label="Language switch">
-          <button type="button" id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
-          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
-        </div>
-      </div>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="font-serif-display font-bold text-lg text-[#132a25]">Stephie Morene</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
+        <a href="#capabilities" class="hover:text-[#0f5c4c]">Capabilities</a>
+        <a href="#case-studies" class="hover:text-[#0f5c4c]">Case Studies</a>
+        <a href="#experience" class="hover:text-[#0f5c4c]">Experience</a>
+        <a href="#awards" class="hover:text-[#0f5c4c]">Honors</a>
+        <a href="#contact" class="px-4 py-2 rounded-full bg-[#132a25] text-white hover:bg-[#0f5c4c] transition">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container" id="top">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow-pill">
-          <span class="lang-fr">Abidjan · International · Plus de 6 ans d'expérience</span>
-          <span class="lang-en">Abidjan · International · 6+ Years Experience</span>
-        </div>
-        <h1>Stephie Morene Niyomwungere</h1>
-        <p class="hero-subtitle">
-          <span class="lang-fr">Partenariats stratégiques, événements et croissance commerciale rentable.</span>
-          <span class="lang-en">Strategic partnerships, events, and profitable commercial growth.</span>
+  <main class="max-w-5xl mx-auto px-6 py-12 space-y-20">
+
+    <!-- Hero Section -->
+    <section class="space-y-8">
+      <div class="inline-block px-4 py-1.5 rounded-full border border-gray-200 bg-gray-50/60 text-xs font-semibold tracking-wider uppercase text-[#7c5c2b]">
+        6+ Years of Digital Marketing &amp; Partnership Growth
+      </div>
+
+      <div class="space-y-4">
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-[#132a25] leading-tight">
+          Stephie Morene Niyomwungere
+        </h1>
+        <p class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#6f5727] leading-snug">
+          Helping businesses turn their marketing spend into a profitable growth engine.
         </p>
-
-        <div class="lang-fr">
-          <p class="hero-bio"><strong>Experte en croissance commerciale et ancienne stratège en marketing digital chez Google</strong>, j'ai piloté des portefeuilles publicitaires numériques d'environ 6 M$ par an et déployé des stratégies de croissance B2B/Entreprise chez CDW.</p>
-          <p class="hero-bio">Chez Google, j'ai généré une hausse mesurable et durable du chiffre d'affaires pour plus de 50 marques (commerce en ligne et acquisition de prospects qualifiés) aux États-Unis, au Royaume-Uni, en Europe et en Australie. J'y ai également coaché plus de 18 professionnels à l'intégration de stratégies d'IA pour accélérer la croissance des entreprises et maîtriser la vente consultative de solutions, et conçu des programmes d'intégration commerciale ayant formé plus de 21 stagiaires et nouveaux commerciaux afin de garantir leur réussite dès leur prise de poste.</p>
-        </div>
-
-        <div class="lang-en">
-          <p class="hero-bio"><strong>Commercial Growth Leader and former Digital Marketing Strategist at Google</strong> with a track record of managing ~$6M annualized digital advertising portfolios and building enterprise B2B growth strategies at CDW.</p>
-          <p class="hero-bio">At Google, I drove measurable, lasting revenue growth for 50+ e-commerce and lead-generation brands across the United States, United Kingdom, Europe, and Australia. I also coached 18+ professionals on using AI strategies to scale businesses and master consultative solution selling, and designed sales onboarding programs that trained 21+ interns and new sellers to succeed in their sales roles.</p>
-        </div>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://YOUR-GOOGLE-MEET-LINK" target="_blank" rel="noopener">
-            <span class="lang-fr">Réserver un appel Google Meet</span>
-            <span class="lang-en">Book a Google Meet</span>
-          </a>
-          <a class="btn btn-navy" href="https://YOUR-LINKEDIN-1" target="_blank" rel="noopener">
-            <span class="lang-fr">Profil LinkedIn</span>
-            <span class="lang-en">LinkedIn Profile</span>
-          </a>
-          <a class="btn btn-outline" href="#collaborer">
-            <span class="lang-fr">Explorer les collaborations</span>
-            <span class="lang-en">Explore Collaborations</span>
-          </a>
-        </div>
       </div>
 
-      <div class="portrait-wrap">
-        <div class="photo-frame">
-          <img src="images/portrait.jpg" alt="Portrait de Stephie Morene Niyomwungere en blazer noir" onerror="this.style.display='none'" />
-          <div class="photo-caption">
-            <strong>Stephie Morene Niyomwungere</strong>
-            <span class="lang-fr">Ex-Google · Croissance commerciale &amp; IA</span>
-            <span class="lang-en">Ex-Google · Commercial Growth &amp; AI</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>~6 M$/an gérés</span><span class="ticker-dot">✦</span>
-        <span>50+ marques accompagnées</span><span class="ticker-dot">✦</span>
-        <span>18+ pros coachés en IA &amp; vente</span><span class="ticker-dot">✦</span>
-        <span>21+ stagiaires &amp; commerciaux formés</span><span class="ticker-dot">✦</span>
-        <span>FR · EN · Kirundi · Swahili</span><span class="ticker-dot">✦</span>
-        <span>~6 M$/an gérés</span><span class="ticker-dot">✦</span>
-        <span>50+ marques accompagnées</span><span class="ticker-dot">✦</span>
-        <span>18+ pros coachés en IA &amp; vente</span><span class="ticker-dot">✦</span>
-        <span>21+ stagiaires &amp; commerciaux formés</span><span class="ticker-dot">✦</span>
-        <span>FR · EN · Kirundi · Swahili</span><span class="ticker-dot">✦</span>
-      </div>
-    </div>
-
-    <div class="kpi-grid">
-      <article class="card">
-        <div class="card-kicker"><span class="lang-fr">Croissance client maximale vérifiée</span><span class="lang-en">Peak Verified Client Growth</span></div>
-        <div class="metric-value"><span class="lang-fr">Jusqu'à +1 115 %</span><span class="lang-en">Up to +1,115%</span></div>
-        <p class="lang-fr">Hausse des prospects qualifiés avec -56 % de coût d'acquisition client via Google Ads et l'IA.</p>
-        <p class="lang-en">Qualified lead surge while cutting Customer Acquisition Cost by 56% via Google Ads and AI.</p>
-      </article>
-      <article class="card">
-        <div class="card-kicker"><span class="lang-fr">Redressement commercial B2B</span><span class="lang-en">B2B Turnaround</span></div>
-        <div class="metric-value navy"><span class="lang-fr">+100 % bénéfice net</span><span class="lang-en">+100% Net Profit</span></div>
-        <p class="lang-fr">Coût d'acquisition réduit de 58 %, conversion ×2,7 et bénéfice net doublé en un trimestre.</p>
-        <p class="lang-en">Cut B2B acquisition cost by 58%, lifted conversion 2.7x, and doubled net profit in one quarter.</p>
-      </article>
-    </div>
-
-    <section id="collaborer">
-      <div class="section-eyebrow"><span class="lang-fr">Collaborer ensemble</span><span class="lang-en">Work Together</span></div>
-      <h2><span class="lang-fr">Partenariats, événements et acquisition clients</span><span class="lang-en">Partnerships, Events &amp; Client Growth</span></h2>
-      <p class="section-lead">
-        <span class="lang-fr">Choisissez le format adapté à votre objectif et réservez directement un créneau sur Google Meet.</span>
-        <span class="lang-en">Pick the format that matches your goal and schedule directly on Google Meet.</span>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-4xl">
+        Commercial Growth Leader and former Digital Marketing Strategist at Google with a proven track record of managing <strong class="text-gray-900">$5M+ annual digital advertising portfolios</strong> and building enterprise growth strategies at CDW. Experienced in coaching and mentoring 18+ professionals, designing international sales onboarding programs, and driving measurable, transformational revenue growth for 50+ lead-generation and e-commerce brands across diverse industries in the United States, United Kingdom, Europe, and Australia.
       </p>
 
-      <div class="three-col">
-        <article class="card media-card">
-          <div class="playful-art" style="background: #eef6f5;">
-            <svg viewBox="0 0 320 156" xmlns="http://w3.org" role="img" aria-label="Illustration partenariats">
-              <circle cx="122" cy="78" r="46" fill="#0f5c59" fill-opacity="0.86" />
-              <circle cx="198" cy="78" r="46" fill="#d9a441" fill-opacity="0.86" />
-              <circle cx="160" cy="78" r="14" fill="#ffffff" />
-              <path d="M52 126 Q160 18 268 126" fill="none" stroke="#0c1f33" stroke-width="2.5" stroke-dasharray="6 6" />
-            </svg>
+      <!-- 4 Metric Highlights -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+        <div class="card-border p-7 space-y-2 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0f5c4c]">Peak Verified Client Growth</p>
+          <p class="font-serif-display text-4xl font-bold text-[#0f5c4c]">Up to +1,115%</p>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Qualified lead volume surge while cutting Customer Acquisition Cost by 56% via data-backed Google Ads and Artificial Intelligence strategy.
+          </p>
+        </div>
+
+        <div class="card-border p-7 space-y-2 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">B2B Turnaround</p>
+          <p class="font-serif-display text-4xl font-bold text-[#132a25]">+100% Net Profit</p>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Cut B2B Customer Acquisition Cost by 58%, lifted conversion rates 2.7x, and doubled net profit contribution within a single quarter.
+          </p>
+        </div>
+
+        <div class="card-border p-7 space-y-2 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Scaled Profitably Globally</p>
+          <p class="font-serif-display text-4xl font-bold text-[#132a25]">50+ Brands</p>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Managed $5M+ annual ad portfolios across the US, UK, Europe &amp; Australia, driving 600%–1,006% YoY launch growth.
+          </p>
+        </div>
+
+        <div class="card-border p-7 space-y-2 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0f5c4c]">People Leadership</p>
+          <p class="font-serif-display text-4xl font-bold text-[#132a25]">18+ Professionals</p>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Coached and mentored 18+ different professionals across sales enablement, onboarding, and Objectives and Key Results (OKR) coaching, directly contributing to 10% year-over-year growth for the United States &amp; Mexico sales team at Google.
+          </p>
+        </div>
+      </div>
+
+      <!-- Summary Ribbon -->
+      <div class="card-border p-5 bg-gray-50/70 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-gray-800">
+        <div>• $5M+ Annual Ad Portfolio Managed</div>
+        <div>• 600%–1,006% YoY Launch Growth</div>
+        <div>• Top 1% of 200+ CDW Interns — CEO Presentation</div>
+        <div>• French, English, Kirundi (Proficient) · Swahili (Int.)</div>
+      </div>
+    </section>
+
+    <hr class="border-gray-200" />
+
+    <!-- Core Capabilities -->
+    <section id="capabilities" class="space-y-8">
+      <div class="space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Core Leadership Capabilities &amp; Growth Skills</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">Strategic Skills Built to Drive Measurable Revenue</h2>
+        <p class="text-gray-600 max-w-3xl">
+          Combining commercial ownership, paid advertising mastery, automation architecture, and people leadership to scale brands profitably across international markets.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <div class="card-border p-7 space-y-4">
+          <div class="flex items-baseline gap-3">
+            <span class="font-serif-display text-sm text-gray-400 font-bold">01</span>
+            <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Commercial Revenue, Paid Advertising &amp; Go-to-Market Strategy</h3>
           </div>
-          <div class="media-card-body">
-            <h3><span class="lang-fr">Partenariats et alliances</span><span class="lang-en">Strategic Partnerships</span></h3>
-            <p class="lang-fr">Co-développement d'offres et alliances entre agences, institutions et marques en Afrique de l'Ouest et à l'international.</p>
-            <p class="lang-en">Co-developed offerings and commercial alliances across West African and international brands and agencies.</p>
-            <a class="btn btn-outline" href="https://YOUR-GOOGLE-MEET-LINK" target="_blank" rel="noopener">
-              <span class="lang-fr">Proposer un partenariat</span>
-              <span class="lang-en">Discuss a Partnership</span>
-            </a>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Advising C-level executives and agencies on full-funnel digital expansion across <strong class="text-gray-900">$5M+ annual portfolios</strong>, achieving <strong class="text-[#0f5c4c]">600%–1,006% year-over-year growth</strong> on cross-channel launch projects and winning <strong class="text-gray-900">2nd Place out of 40+ United States sellers</strong> in Google World Class Sales.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag">Paid Advertising (Google &amp; Meta)</span>
+            <span class="pill-tag">Go-to-Market Strategy</span>
+            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/40">Profit-Led Scaling</span>
+            <span class="pill-tag">AI &amp; Smart Bidding</span>
+            <span class="pill-tag">Executive Pitching</span>
+          </div>
+        </div>
+
+        <div class="card-border p-7 space-y-4">
+          <div class="flex items-baseline gap-3">
+            <span class="font-serif-display text-sm text-gray-400 font-bold">02</span>
+            <h3 class="font-serif-display text-xl font-bold text-[#132a25]">AI, Automation, CRM &amp; Conversion Analytics</h3>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Turning website leads into verified closed revenue by auditing and rebuilding conversion tracking, connecting CRM and offline revenue data directly to ad platforms, and replacing manual campaign management with automated, privacy-compliant acquisition systems.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag">CRM-to-Ads Integration</span>
+            <span class="pill-tag">Cross-Device Tracking</span>
+            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/40">Marketing Automation</span>
+            <span class="pill-tag">SEO &amp; AI Visibility</span>
+            <span class="pill-tag">Conversion Analytics</span>
+          </div>
+        </div>
+
+        <div class="card-border p-7 space-y-4">
+          <div class="flex items-baseline gap-3">
+            <span class="font-serif-display text-sm text-gray-400 font-bold">03</span>
+            <h3 class="font-serif-display text-xl font-bold text-[#132a25]">People Leadership, Sales Coaching &amp; Team Enablement</h3>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Coached and mentored <strong class="text-gray-900">18+ different professionals</strong> across sales enablement, onboarding, and performance coaching—analyzing product adoption data and Objectives and Key Results to drive <strong class="text-[#0f5c4c]">10% year-over-year revenue growth</strong> for the United States &amp; Mexico sales team at Google.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/40">Sales &amp; Marketing Training</span>
+            <span class="pill-tag">Team Coaching (18+ Pros)</span>
+            <span class="pill-tag">OKR Performance Analysis</span>
+            <span class="pill-tag">Sales Onboarding Design</span>
+            <span class="pill-tag">Revenue Playbooks</span>
+          </div>
+        </div>
+
+        <div class="card-border p-7 space-y-4">
+          <div class="flex items-baseline gap-3">
+            <span class="font-serif-display text-sm text-gray-400 font-bold">04</span>
+            <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Brand Strategy, Venture Founding &amp; Enterprise Partnerships</h3>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Founded and directed Millikin Tabor Consulting (leading 9 consultants), directed multimedia campaigns at Millikin Tabor School of Business (<strong class="text-[#0f5c4c]">+30% event attendance, +10% month-over-month social growth</strong>), served as Black Googler Network Blocc Captain in New York, and selected out of 200+ North American interns to present a Fortune 500 partnership strategy directly to <strong class="text-gray-900">CDW CEO Chris Leahy</strong>.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag">Brand Strategy</span>
+            <span class="pill-tag text-[#0f5c4c] border-emerald-200 bg-emerald-50/40">Enterprise Partnerships</span>
+            <span class="pill-tag">Multimedia Direction</span>
+            <span class="pill-tag">Fortune 500 Strategy</span>
+            <span class="pill-tag">Cross-Cultural Leadership</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Value Proposition -->
+    <section class="space-y-8">
+      <div class="space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Partner Value Proposition</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">What This Means for Your Business</h2>
+        <p class="text-gray-600">Translating enterprise-tested strategy, paid media rigor, and modern automation into measurable commercial growth.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card-border p-6 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Brand Strategy</span>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Strong Brand Recognition</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Build lasting market authority and clear positioning through effective brand strategy that sets your business apart across every digital channel.</p>
+        </div>
+
+        <div class="card-border p-6 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f5c4c]">Paid Advertising</span>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Grow Faster &amp; Profitably Through Paid Ads</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Get real commercial results, never vanity metrics. Every Google Ads and cross-channel campaign is calibrated around net profit and lower Customer Acquisition Cost.</p>
+        </div>
+
+        <div class="card-border p-6 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">CRM &amp; Automation</span>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Smart Marketing Automation &amp; CRM</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Turn prospects into clients seamlessly: connect your Customer Relationship Management (CRM) system, maintain ongoing customer engagement, and dramatically reduce manual work.</p>
+        </div>
+
+        <div class="card-border p-6 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f5c4c]">SEO &amp; AI Visibility</span>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">SEO &amp; AI Visibility</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Strengthen Search Engine Optimization (SEO), Artificial Intelligence search discoverability, and landing page conversion paths so high-intent website visitors convert into loyal, repeat customers.</p>
+        </div>
+      </div>
+
+      <div class="card-border p-7 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Team Enablement &amp; Upskilling</p>
+        <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">Professional Training for Sales &amp; Marketing Teams</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Equip your internal sales and marketing teams with repeatable commercial playbooks—covering data-driven revenue pitching, Artificial Intelligence workflow adoption, Customer Relationship Management best practices, structured onboarding, and Objectives and Key Results (OKR) coaching so your team sustains profitable growth independently.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill-tag font-semibold">18+ Professionals Coached</span>
+          <span class="pill-tag text-[#7c5c2b]">Google Top-Recommended Onboarding Program</span>
+          <span class="pill-tag text-[#0f5c4c] font-semibold">+10% YoY Sales Team Growth</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-gray-200" />
+
+    <!-- Verified Client Outcomes & Interactive Bar Chart -->
+    <section id="case-studies" class="space-y-8">
+      <div class="space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Verified Client Outcomes</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">Profit-Led Growth Across Industries</h2>
+        <p class="text-sm text-gray-600 border-l-4 border-[#132a25] pl-4 py-1">
+          Selected performance transformations led across Google-managed and agency portfolios in North America, the UK, Europe, and Australia. Client names are anonymized to protect commercial confidentiality.
+        </p>
+      </div>
+
+      <!-- Interactive Portfolio Chart -->
+      <div class="card-border p-6 sm:p-8 space-y-5 bg-gray-50/40">
+        <div>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Verified Growth Across Anonymized Client Portfolio</h3>
+          <p class="text-xs text-gray-500 mt-1">Click any bar to jump directly to that case study · Visually scaled from +12% to +1,115%</p>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm">
+          <a href="#cs-1" class="block group">
+            <div class="flex justify-between font-medium mb-1">
+              <span class="group-hover:text-[#0f5c4c]">Home &amp; Pool Services (US)</span>
+              <span class="font-bold text-[#0f5c4c]">+1,115% Qualified Leads</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div class="bg-[#132a25] h-3 rounded-full transition-all group-hover:bg-[#0f5c4c]" style="width: 100%"></div>
+            </div>
+          </a>
+
+          <a href="#cs-3" class="block group">
+            <div class="flex justify-between font-medium mb-1">
+              <span class="group-hover:text-[#0f5c4c]">Automotive Dealer (UK)</span>
+              <span class="font-bold text-[#0f5c4c]">+224% Qualified Leads</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div class="bg-[#0f5c4c] h-3 rounded-full" style="width: 68%"></div>
+            </div>
+          </a>
+
+          <a href="#cs-6" class="block group">
+            <div class="flex justify-between font-medium mb-1">
+              <span class="group-hover:text-[#0f5c4c]">E-Commerce Retail (UK)</span>
+              <span class="font-bold text-[#9a6b21]">+175% Sales Volume</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div class="bg-[#9a6b21] h-3 rounded-full" style="width: 58%"></div>
+            </div>
+          </a>
+
+          <a href="#cs-7" class="block group">
+            <div class="flex justify-between font-medium mb-1">
+              <span class="group-hover:text-[#0f5c4c]">B2B Commercial Turnaround (UK &amp; EU)</span>
+              <span class="font-bold text-[#0f5c4c]">+100% Net Profit</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div class="bg-[#0f5c4c] h-3 rounded-full" style="width: 48%"></div>
+            </div>
+          </a>
+
+          <a href="#cs-2" class="block group">
+            <div class="flex justify-between font-medium mb-1">
+              <span class="group-hover:text-[#0f5c4c]">Banking &amp; Credit Union (US)</span>
+              <span class="font-bold text-[#132a25]">+85% New Applications</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div class="bg-[#132a25] h-3 rounded-full" style="width: 42%"></div>
+            </div>
+          </a>
+
+          <a href="#cs-6" class="block group">
+            <div class="flex justify-between font-medium mb-1">
+              <span class="group-hover:text-[#0f5c4c]">E-Commerce Wellness (US)</span>
+              <span class="font-bold text-[#9a6b21]">+77% Weekly Orders</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div class="bg-[#9a6b21] h-3 rounded-full" style="width: 38%"></div>
+            </div>
+          </a>
+
+          <a href="#cs-5" class="block group">
+            <div class="flex justify-between font-medium mb-1">
+              <span class="group-hover:text-[#0f5c4c]">B2B Global Events (US Expansion)</span>
+              <span class="font-bold text-[#132a25]">+14% Attributed Revenue</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div class="bg-[#132a25] h-3 rounded-full" style="width: 24%"></div>
+            </div>
+          </a>
+
+          <a href="#cs-4" class="block group">
+            <div class="flex justify-between font-medium mb-1">
+              <span class="group-hover:text-[#0f5c4c]">Corporate Training (UK)</span>
+              <span class="font-bold text-[#0f5c4c]">+12% Course Revenue (90 Days)</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div class="bg-[#0f5c4c] h-3 rounded-full" style="width: 20%"></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Case Studies List -->
+      <div class="space-y-6">
+        <!-- CS 01 -->
+        <article id="cs-1" class="card-border p-7 space-y-4 scroll-mt-24">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 01 · Home &amp; Pool Services · United States</p>
+          <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">+1,115% Qualified Lead Volume While Cutting Customer Acquisition Cost (CAC) by 56%</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag text-[#0f5c4c] font-semibold">+1,115% Qualified Leads</span>
+            <span class="pill-tag text-[#0f5c4c] font-semibold">-56% CAC</span>
+            <span class="pill-tag">426% Scalable Spend Growth ($6k to ~$40k/mo)</span>
+          </div>
+          <div class="space-y-2 text-sm text-gray-600 leading-relaxed">
+            <p><strong class="text-gray-900">Market &amp; Business Challenge:</strong> Ahead of peak summer demand, a US residential and commercial pool services provider needed to grow qualified inquiries while lowering acquisition costs. Relying strictly on manual bidding and past website visitors severely restricted new customer discovery and left high-intent seasonal search demand untapped.</p>
+            <p><strong class="text-gray-900">Strategy, Tracking &amp; Execution:</strong> Conducted seasonal market demand analysis and restructured budget allocation around net return on investment. Designed a smarter acquisition system combining automated bidding with wider high-intent search and cross-channel campaigns—ensuring budgets focused on the highest-probability buyer inquiries.</p>
+            <p><strong class="text-gray-900">Verified Commercial Impact:</strong> Delivered a 1,115% surge in qualified lead volume, reduced Customer Acquisition Cost (CAC) by 56%, and profitably scaled monthly ad investment by 426% (from $6,000 to ~$40,000/month) while maintaining strong profit margins.</p>
           </div>
         </article>
 
-        <article class="card media-card">
-          <div class="playful-art" style="background: #f7f4e9;">
-            <svg viewBox="0 0 320 156" xmlns="http://w3.org" role="img" aria-label="Illustration événements">
-              <rect x="64" y="54" width="192" height="72" rx="16" fill="#0c1f33" />
-              <circle cx="106" cy="90" r="16" fill="#d96b43" />
-              <circle cx="160" cy="90" r="16" fill="#5bb5a2" />
-              <circle cx="214" cy="90" r="16" fill="#f0c35e" />
-              <path d="M160 22 L166 36 L180 40 L166 44 L160 58 L154 44 L140 40 L154 36 Z" fill="#d96b43" />
-            </svg>
+        <!-- CS 02 -->
+        <article id="cs-2" class="card-border p-7 space-y-4 scroll-mt-24">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 02 · Banking &amp; Credit Union · United States</p>
+          <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">+85% New Member Applications &amp; 50% Lower Customer Acquisition Cost (CAC)</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag text-[#0f5c4c] font-semibold">+85% New Applications</span>
+            <span class="pill-tag text-[#0f5c4c] font-semibold">-50% CAC</span>
+            <span class="pill-tag">Multi-Campaign Rollout</span>
           </div>
-          <div class="media-card-body">
-            <h3><span class="lang-fr">Organisation d'événements</span><span class="lang-en">Events &amp; Workshops</span></h3>
-            <p class="lang-fr">Rencontres dirigeants, tables rondes réseautage et ateliers pratiques sur l'IA et la vente consultative (expérience BGN New York et +30 % de participation).</p>
-            <p class="lang-en">Executive roundtables, networking events, and hands-on AI &amp; sales workshops (BGN NYC events and +30% attendance campaigns).</p>
-            <a class="btn btn-outline" href="https://YOUR-GOOGLE-MEET-LINK" target="_blank" rel="noopener">
-              <span class="lang-fr">Co-organiser un événement</span>
-              <span class="lang-en">Plan an Event</span>
-            </a>
+          <div class="space-y-2 text-sm text-gray-600 leading-relaxed">
+            <p><strong class="text-gray-900">Market &amp; Business Challenge:</strong> Launching a flagship account-opening initiative with better interest rates than national competitors, a US credit union still faced sluggish application volume and high acquisition costs in a competitive lending market. Rigid legacy search rules prevented reaching broader, high-intent consumer banking searches.</p>
+            <p><strong class="text-gray-900">Strategy, Tracking &amp; Execution:</strong> Used competitive financial market benchmarks and consumer search insights to build a compliant, value-based acquisition system. Combined wider high-intent search targeting with automated bidding focused on actual completed applications rather than surface-level clicks.</p>
+            <p><strong class="text-gray-900">Verified Commercial Impact:</strong> Increased new membership applications by 85%, cut Customer Acquisition Cost (CAC) by 50%, and established a repeatable growth system subsequently rolled out across the institution's broader lending and deposit products.</p>
           </div>
         </article>
 
-        <article class="card media-card">
-          <div class="playful-art" style="background: #f2f5fa;">
-            <svg viewBox="0 0 320 156" xmlns="http://w3.org" role="img" aria-label="Illustration croissance clients">
-              <rect x="66" y="96" width="34" height="36" rx="8" fill="#cbd5e1" />
-              <rect x="116" y="76" width="34" height="56" rx="8" fill="#0f5c59" />
-              <rect x="166" y="54" width="34" height="78" rx="8" fill="#d9a441" />
-              <rect x="216" y="30" width="34" height="102" rx="8" fill="#0c1f33" />
-              <path d="M72 86 L132 62 L182 42 L234 22" fill="none" stroke="#d96b43" stroke-width="4" stroke-linecap="round" />
-            </svg>
+        <!-- CS 03 -->
+        <article id="cs-3" class="card-border p-7 space-y-4 scroll-mt-24">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 03 · Automotive &amp; Online Vehicle Dealer · United Kingdom</p>
+          <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">+224% Qualified Customer Leads &amp; 53% Lower Customer Acquisition Cost (CAC) Week-over-Week</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag text-[#0f5c4c] font-semibold">+224% Qualified Leads</span>
+            <span class="pill-tag text-[#0f5c4c] font-semibold">-53% CAC</span>
+            <span class="pill-tag">+20% Profitable Budget Expansion</span>
           </div>
-          <div class="media-card-body">
-            <h3><span class="lang-fr">Acquisition clients et coaching</span><span class="lang-en">Client Growth &amp; Coaching</span></h3>
-            <p class="lang-fr">Audit de rentabilité publicitaire, connexion CRM et formation d'équipes commerciales à l'IA et à la vente consultative.</p>
-            <p class="lang-en">Paid media profit audits, CRM tracking setup, and team coaching on AI workflows and solution selling.</p>
-            <a class="btn btn-outline" href="https://YOUR-GOOGLE-MEET-LINK" target="_blank" rel="noopener">
-              <span class="lang-fr">Demander un diagnostic</span>
-              <span class="lang-en">Request a Consultation</span>
-            </a>
+          <div class="space-y-2 text-sm text-gray-600 leading-relaxed">
+            <p><strong class="text-gray-900">Market &amp; Business Challenge:</strong> Despite strong organic momentum (69% YoY growth), a leading UK online automotive and scrap vehicle dealer struggled to scale paid search due to broken tracking. Without accurate data linking ad clicks to completed vehicle valuations and pickups, campaigns could not tell profitable leads apart from wasted clicks.</p>
+            <p><strong class="text-gray-900">Strategy, Tracking &amp; Execution:</strong> Audited and rebuilt the entire tracking setup from the ground up. Connected first-party customer data to guide campaigns toward higher-quality buyers, realigned spending targets with real profit margins, and guided a disciplined 20%+ budget expansion once tracking accuracy was verified.</p>
+            <p><strong class="text-gray-900">Verified Commercial Impact:</strong> Generated a 224% increase in qualified customer inquiries while cutting Customer Acquisition Cost (CAC) by 53% week-over-week—turning paid search into a transparent, predictable customer acquisition system.</p>
+          </div>
+        </article>
+
+        <!-- CS 04 -->
+        <article id="cs-4" class="card-border p-7 space-y-4 scroll-mt-24">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 04 · Corporate &amp; Professional Training · United Kingdom</p>
+          <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">Full CRM Integration, Cross-Device Tracking &amp; +12% Course Revenue</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag font-semibold">Full CRM-to-Ads Sync</span>
+            <span class="pill-tag">Cross-Device Tracking</span>
+            <span class="pill-tag text-[#0f5c4c] font-semibold">+12% Sales &amp; +3% Conversion Lift</span>
+          </div>
+          <div class="space-y-2 text-sm text-gray-600 leading-relaxed">
+            <p><strong class="text-gray-900">Market &amp; Business Challenge:</strong> A UK corporate and career-training provider was losing hours to manual campaign management while operating blind to multi-device buyer journeys—where corporate hiring managers and individual professionals researched courses on mobile before purchasing on desktop. Lack of CRM integration prevented optimizing toward actual enrolled revenue.</p>
+            <p><strong class="text-gray-900">Strategy, Tracking &amp; Execution:</strong> Conducted deep buyer discovery across both corporate hiring managers and individual career-changers to map longer, complex buying journeys. Developed a phased growth roadmap: worked alongside web developers to connect CRM data directly into ad platforms, set up privacy-safe cross-device tracking, and restructured campaigns around high-intent course demand.</p>
+            <p><strong class="text-gray-900">Verified Commercial Impact:</strong> Transformed a manual, fragmented ad operation into a closed-loop automated revenue system—lifting conversion rates by 3%, increasing course sales by 12% within 90 days, and unlocking complete cross-device customer visibility.</p>
+          </div>
+        </article>
+
+        <!-- CS 05 -->
+        <article id="cs-5" class="card-border p-7 space-y-4 scroll-mt-24">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 05 · B2B Enterprise &amp; Global Events · US Market Expansion</p>
+          <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">US Market Expansion &amp; Offline CRM Revenue Tracking (+14% Revenue)</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag font-semibold">Offline CRM Revenue Sync</span>
+            <span class="pill-tag">Privacy-Compliant Tracking</span>
+            <span class="pill-tag text-[#0f5c4c] font-semibold">+14% Attributed Revenue</span>
+            <span class="pill-tag">+30% US Expansion</span>
+          </div>
+          <div class="space-y-2 text-sm text-gray-600 leading-relaxed">
+            <p><strong class="text-gray-900">Market &amp; Business Challenge:</strong> An international event production firm targeting enterprise technology companies needed to expand into the competitive US market while maintaining strict European privacy compliance. Existing campaigns optimized for early form fills rather than closed B2B contracts, hiding true return on ad spend across long enterprise sales cycles.</p>
+            <p><strong class="text-gray-900">Strategy, Tracking &amp; Execution:</strong> Developed a targeted US market-entry plan focused on high-density technology hubs rather than broad national spend. Designed a reliable measurement system featuring cross-device tracking, compliant privacy banners, and offline CRM syncing so closed-won deals fed directly back into campaign optimization.</p>
+            <p><strong class="text-gray-900">Verified Commercial Impact:</strong> Shifted focus from early leads to verified closed revenue—driving a 14%+ lift in attributed enterprise revenue and enabling a confident 30%+ expansion in US acquisition investment.</p>
+          </div>
+        </article>
+
+        <!-- CS 06 -->
+        <article id="cs-6" class="card-border p-7 space-y-4 scroll-mt-24">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 06 · E-Commerce &amp; Direct-to-Consumer · United States &amp; United Kingdom</p>
+          <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">+77% Weekly E-Commerce Orders &amp; +175% Sales Lift via Profit-Led Strategy</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag text-[#0f5c4c] font-semibold">+77% Weekly Orders (79,000+ Sales)</span>
+            <span class="pill-tag font-semibold">+175% Sales Volume / +63% Revenue</span>
+            <span class="pill-tag text-[#0f5c4c] font-semibold">-4% CAC</span>
+          </div>
+          <div class="space-y-2 text-sm text-gray-600 leading-relaxed">
+            <p><strong class="text-gray-900">Market &amp; Business Challenge:</strong> Two high-potential e-commerce brands in the US (wellness) and UK (specialist retail) hit growth ceilings ahead of peak seasonal demand—one losing product visibility after a poorly structured campaign setup, and the other artificially capping total profit due to overly strict ad-return targets.</p>
+            <p><strong class="text-gray-900">Strategy, Tracking &amp; Execution:</strong> Audited historical product feed data, competitor activity, and seasonal demand trends to model net profit contribution rather than narrow return percentages. Restructured product feeds and launched disciplined, budget-calibrated cross-channel campaigns built for peak buying periods.</p>
+            <p><strong class="text-gray-900">Verified Commercial Impact:</strong> Delivered +77% week-over-week order growth (79,000+ purchases at 4% lower Customer Acquisition Cost) for the US wellness brand, and +175% sales volume (+63% monthly revenue) for the UK retailer.</p>
+          </div>
+        </article>
+
+        <!-- CS 07 -->
+        <article id="cs-7" class="card-border p-7 space-y-4 scroll-mt-24">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Case Study 07 · B2B Commercial Turnaround · United Kingdom &amp; Europe</p>
+            <span class="text-xs font-bold text-[#0f5c4c]">+100% Net Profit Contribution</span>
+          </div>
+          <h3 class="font-serif-display text-2xl font-bold text-[#132a25]">-58% B2B Customer Acquisition Cost (CAC), 2.7x Conversion Rate &amp; +100% Net Profit</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill-tag text-[#0f5c4c] font-semibold">-58% CAC</span>
+            <span class="pill-tag font-semibold">2.7x Conversion Rate Lift</span>
+            <span class="pill-tag">Commercial P&amp;L Ownership</span>
+            <span class="pill-tag">Analytics + CRM Integration</span>
+          </div>
+          <div class="space-y-2 text-sm text-gray-600 leading-relaxed">
+            <p><strong class="text-gray-900">Market &amp; Business Challenge:</strong> A flagship B2B organization was trapped in a volume-led acquisition model—suffering from rising Customer Acquisition Costs (CAC), leaky landing page journeys, and fragmented reporting that hid true profit margins.</p>
+            <p><strong class="text-gray-900">Strategy, Tracking &amp; Execution:</strong> Stepped in with commercial P&amp;L ownership to shift the model from vanity lead volume to profit-led growth. Designed a single-source-of-truth reporting system connecting website analytics and CRM outcomes, improved landing page conversion journeys, and cut non-converting ad spend.</p>
+            <p><strong class="text-gray-900">Verified Commercial Impact:</strong> Cut Customer Acquisition Cost (CAC) by 58%, multiplied conversion rates by 2.7x, doubled overall marketing efficiency, and increased net profit contribution by 100% within a single quarter.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="apropos">
-      <div class="about-split">
-        <div class="portrait-wrap">
-          <div class="photo-frame">
-            <img src="images/google-mural.jpg" alt="Stephie Morene devant la fresque murale Google" onerror="this.style.display='none'" />
-            <div class="photo-caption">
-              <strong>Google Customer Solutions</strong>
-              <span class="lang-fr">New York &amp; Dublin · 2023–2025</span>
-              <span class="lang-en">New York &amp; Dublin · 2023–2025</span>
+    <hr class="border-gray-200" />
+
+    <!-- Career Progression -->
+    <section id="experience" class="space-y-8">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Career Progression</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">Professional Career &amp; Leadership</h2>
+      </div>
+
+      <div class="space-y-6">
+        <div class="card-border p-7 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+            <div>
+              <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Digital Marketing Strategist &amp; Account Strategist, Google Customer Solutions</h3>
+              <p class="text-sm font-semibold text-[#7c5c2b]">Google · New York, US &amp; Dublin, Ireland</p>
+            </div>
+            <span class="text-xs font-semibold text-gray-500">June 2023 – December 2025</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed">
+            <li>Managed <strong class="text-gray-900">$5M+ annual portfolio</strong> (100+ Small &amp; Medium-Sized Businesses) across the US, UK, Americas, and Australia.</li>
+            <li>Led cross-channel marketing launch and optimization projects resulting in <strong class="text-[#0f5c4c]">600%–1,006% year-over-year growth</strong> and signed 2+ agency-managed deals generating <strong class="text-gray-900">$20k–$50k monthly incremental revenue</strong>.</li>
+            <li>Coached and mentored <strong class="text-gray-900">18+ different professionals</strong> across sales enablement, onboarding, and Objectives and Key Results performance coaching.</li>
+            <li>Designed and launched Google's SMB onboarding and sales training program (13+ interns and 5+ sellers), directly contributing to <strong class="text-[#0f5c4c]">10% YoY growth</strong> for the US &amp; Mexico sales team and earning top manager recommendations.</li>
+            <li>Championed Artificial Intelligence and Customer Relationship Management best practices across client outreach, pitch calls, and campaign strategy.</li>
+          </ul>
+        </div>
+
+        <div class="card-border p-7 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+            <div>
+              <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Black Googler Network — Employee Resource Group Blocc Captain</h3>
+              <p class="text-sm font-semibold text-[#7c5c2b]">Google · New York, US</p>
+            </div>
+            <span class="text-xs font-semibold text-gray-500">November 2023 – Tenure</span>
+          </div>
+          <ul class="list-disc pl-5 text-sm text-gray-600">
+            <li>Partnered with NYC leadership to organize monthly community and executive networking events connecting Black Googlers across teams.</li>
+          </ul>
+        </div>
+
+        <div class="card-border p-7 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+            <div>
+              <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Marketing &amp; Business Development Intern</h3>
+              <p class="text-sm font-semibold text-[#7c5c2b]">BLDD Architects · Decatur, Illinois</p>
+            </div>
+            <span class="text-xs font-semibold text-gray-500">January 2023 – May 2023</span>
+          </div>
+          <ul class="list-disc pl-5 text-sm text-gray-600">
+            <li>Conducted market research across 80–100+ prospective clients for acquisition and partnership strategies presented to the Marketing Director; drove <strong class="text-[#0f5c4c]">3% month-over-month social engagement growth</strong> across LinkedIn, Instagram, Facebook, and web.</li>
+          </ul>
+        </div>
+
+        <div class="card-border p-7 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+            <div>
+              <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Technical Sales Intern</h3>
+              <p class="text-sm font-semibold text-[#7c5c2b]">CDW Corporation · Chicago, Illinois</p>
+            </div>
+            <span class="text-xs font-semibold text-gray-500">May 2022 – August 2022</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600">
+            <li>Selected among <strong class="text-gray-900">200+ interns across the US and Canada</strong> to present the Fortune 500 Supplier Diversity &amp; partnership expansion strategy directly to <strong class="text-gray-900">CDW CEO Chris Leahy</strong>.</li>
+            <li>Researched Environmental, Social, and Governance goals of <strong class="text-gray-900">10 Fortune 500 accounts</strong> alongside Supplier Diversity and Sustainability teams to build account expansion roadmaps for Senior Account Managers; created a Microsoft Sway Client Strategy Newsletter featuring Apple, HP, Lenovo, and Dell updates.</li>
+          </ul>
+        </div>
+
+        <div class="card-border p-7 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+            <div>
+              <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Founder, Marketing Director &amp; Senior Consultant</h3>
+              <p class="text-sm font-semibold text-[#7c5c2b]">Millikin Tabor Consulting · Decatur, Illinois</p>
+            </div>
+            <span class="text-xs font-semibold text-gray-500">January 2022 – May 2023</span>
+          </div>
+          <ul class="list-disc pl-5 text-sm text-gray-600">
+            <li>Founded a student-run consulting venture and led 9 consultants advising 3–5 local businesses per semester on Google Ads, Meta Ads, and social strategy; acquired 5 clients, 100+ followers, and 6+ team applications in the first 3 months; promoted headline concert with Rico Nasty achieving <strong class="text-[#0f5c4c]">450 attendees vs. 400 target</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card-border p-7 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+            <div>
+              <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Marketing Manager</h3>
+              <p class="text-sm font-semibold text-[#7c5c2b]">Millikin Tabor School of Business · Decatur, Illinois</p>
+            </div>
+            <span class="text-xs font-semibold text-gray-500">September 2021 – June 2023</span>
+          </div>
+          <ul class="list-disc pl-5 text-sm text-gray-600">
+            <li>Drove consistent <strong class="text-[#0f5c4c]">10% month-over-month audience growth</strong> across Facebook and Instagram using Hootsuite CRM; managed prospective student lead lifecycle in Salesforce CRM; directed multimedia campaigns (video, photography, digital assets) lifting event attendance by <strong class="text-[#0f5c4c]">30%</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card-border p-7 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+            <div>
+              <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Economics Tutor &amp; Residential Academic Peer Mentor</h3>
+              <p class="text-sm font-semibold text-[#7c5c2b]">Millikin Center for Academic &amp; Professional Performance · Decatur, Illinois</p>
+            </div>
+            <span class="text-xs font-semibold text-gray-500">March 2021 – May 2023</span>
+          </div>
+          <ul class="list-disc pl-5 text-sm text-gray-600">
+            <li>Tutored ~30 students/semester in Macroeconomics &amp; Microeconomics and mentored 20 first-year students across Business, Nursing, Theater, and Psychology.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-gray-200" />
+
+    <!-- Honors, Education & Languages -->
+    <section id="awards" class="space-y-8">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Honors &amp; Qualifications</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#132a25]">Awards, Honors &amp; Credentials</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card-border p-6 space-y-2">
+          <div class="flex justify-between text-xs font-bold uppercase">
+            <span class="text-[#7c5c2b]">2nd Place United States</span>
+            <span class="text-gray-400">Professional</span>
+          </div>
+          <h3 class="font-serif-display text-lg font-bold text-[#132a25]">Google World Class Sales Spot Bonus</h3>
+          <p class="text-sm text-gray-600">Awarded by Director of Sales &amp; Senior Manager Andy McLoughlin out of 40+ US sellers for best AI &amp; data-driven revenue pitch; scaled nationwide.</p>
+          <p class="text-xs text-gray-400 pt-1">Google Customer Solutions</p>
+        </div>
+
+        <div class="card-border p-6 space-y-2">
+          <div class="flex justify-between text-xs font-bold uppercase">
+            <span class="text-[#0f5c4c]">6+ Awards</span>
+            <span class="text-gray-400">Professional</span>
+          </div>
+          <h3 class="font-serif-display text-lg font-bold text-[#132a25]">Google Peer Bonuses</h3>
+          <p class="text-sm text-gray-600">Recognized by leaders and peers including BGN Leader Hakeem Angulu and Spark Seller Nubia Teklu for coaching peers on AI/data revenue pitching and community leadership.</p>
+          <p class="text-xs text-gray-400 pt-1">Google · Peer &amp; Leadership Recognition</p>
+        </div>
+
+        <div class="card-border p-6 space-y-2">
+          <div class="flex justify-between text-xs font-bold uppercase">
+            <span class="text-[#7c5c2b]">Top 1% of 200+ Interns</span>
+            <span class="text-gray-400">Professional</span>
+          </div>
+          <h3 class="font-serif-display text-lg font-bold text-[#132a25]">CDW CEO Executive Presentation Selection</h3>
+          <p class="text-sm text-gray-600">Selected across US &amp; Canada to present Fortune 500 ESG &amp; Supplier Diversity partnership expansion research to CEO Chris Leahy.</p>
+          <p class="text-xs text-gray-400 pt-1">CDW Corporation · Summer 2022</p>
+        </div>
+
+        <div class="card-border p-6 space-y-2">
+          <div class="flex justify-between text-xs font-bold uppercase">
+            <span class="text-[#7c5c2b]">Senior Marketing Honor</span>
+            <span class="text-gray-400">Academic</span>
+          </div>
+          <h3 class="font-serif-display text-lg font-bold text-[#132a25]">Paul R. Winn Memorial Achievement Award</h3>
+          <p class="text-sm text-gray-600">Millikin University Honors Convocation, April 27, 2023; conferred by Dean RJ Podeschi '02, M.S., MBA "for an outstanding senior marketing major who displays a passion for the marketing field."</p>
+          <p class="text-xs text-gray-400 pt-1">Millikin University · April 27, 2023</p>
+        </div>
+
+        <div class="card-border p-6 space-y-2">
+          <div class="flex justify-between text-xs font-bold uppercase">
+            <span class="text-[#7c5c2b]">Class Distinction</span>
+            <span class="text-gray-400">Academic</span>
+          </div>
+          <h3 class="font-serif-display text-lg font-bold text-[#132a25]">2021–2022 Outstanding Junior Student</h3>
+          <p class="text-sm text-gray-600">Awarded by Millikin University, Tabor School of Business; conferred by Dean RJ Podeschi in recognition of top academic achievement and leadership distinction.</p>
+          <p class="text-xs text-gray-400 pt-1">Tabor School of Business · 2021–2022</p>
+        </div>
+
+        <div class="card-border p-6 space-y-2">
+          <div class="flex justify-between text-xs font-bold uppercase">
+            <span class="text-[#0f5c4c]">National Honor Society</span>
+            <span class="text-gray-400">Academic</span>
+          </div>
+          <h3 class="font-serif-display text-lg font-bold text-[#132a25]">Alpha Lambda Delta — First-Year Success</h3>
+          <p class="text-sm text-gray-600">National Honor Society for First-Year Success; initiated at Millikin University, April 26, 2020.</p>
+          <p class="text-xs text-gray-400 pt-1">Initiated April 26, 2020</p>
+        </div>
+      </div>
+
+      <!-- Education, Certifications & Languages -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card-border p-7 space-y-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Education &amp; Certifications</p>
+          <div>
+            <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Millikin University</h3>
+            <p class="text-xs text-gray-500">Decatur, Illinois, US · Aug 2019 – May 2023</p>
+            <p class="text-sm font-medium text-gray-800 mt-1">B.S. in Digital Media Marketing &amp; Certificate in Project Management</p>
+            <div class="flex gap-2 mt-2">
+              <span class="pill-tag text-[#0f5c4c] font-semibold">3.8 GPA</span>
+              <span class="pill-tag">Dean's List (2020–2023)</span>
             </div>
           </div>
+          <hr class="border-gray-100" />
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li><strong class="text-gray-900">Lean Six Sigma White Belt Certificate</strong> — Process Efficiency &amp; Quality Management</li>
+            <li><strong class="text-gray-900">Verified Credly Badge</strong> — Personal Development, Business &amp; Technology</li>
+            <li><strong class="text-gray-900">Financial &amp; Industry Analysis Projects</strong> — Fundamental Analysis Project &amp; AT&amp;T Industry Analysis Project</li>
+          </ul>
         </div>
-        <div>
-          <div class="section-eyebrow"><span class="lang-fr">À propos</span><span class="lang-en">About Me</span></div>
-          <h2><span class="lang-fr">La rigueur des grands groupes, l'énergie du terrain</span><span class="lang-en">Enterprise Rigor, Hands-On Energy</span></h2>
-          <p class="hero-bio lang-fr">Entre New York, Dublin et Abidjan, j'aime transformer des sujets techniques (enchères automatisées, CRM, intelligence artificielle) en décisions simples qui font réellement monter le chiffre d'affaires.</p>
-          <p class="hero-bio lang-en">Between New York, Dublin, and Abidjan, I enjoy turning technical topics (automated bidding, CRM, artificial intelligence) into clear decisions that move revenue.</p>
-          <p class="hero-bio lang-fr">Au-delà des chiffres, j'anime des rencontres professionnelles (Black Googler Network à New York), j'accompagne les talents commerciaux et je bâtis des ponts durables entre partenaires francophones et anglophones.</p>
-          <p class="hero-bio lang-en">Beyond the numbers, I organize community and executive events (Black Googler Network in New York), coach sales talent, and build bridges between Francophone and Anglophone partners.</p>
+
+        <div class="card-border p-7 space-y-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#7c5c2b]">Languages</p>
+          <h3 class="font-serif-display text-xl font-bold text-[#132a25]">Multilingual Proficiency</h3>
+          <div class="divide-y divide-gray-100 text-sm">
+            <div class="py-3 flex justify-between"><span class="font-medium">French</span><span class="text-xs font-bold tracking-wider text-[#132a25]">PROFICIENT</span></div>
+            <div class="py-3 flex justify-between"><span class="font-medium">English</span><span class="text-xs font-bold tracking-wider text-[#132a25]">PROFICIENT</span></div>
+            <div class="py-3 flex justify-between"><span class="font-medium">Kirundi</span><span class="text-xs font-bold tracking-wider text-[#132a25]">PROFICIENT</span></div>
+            <div class="py-3 flex justify-between"><span class="font-medium">Swahili</span><span class="text-xs font-bold tracking-wider text-[#7c5c2b]">INTERMEDIATE</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="etudes">
-      <div class="section-eyebrow"><span class="lang-fr">Résultats clients vérifiés</span><span class="lang-en">Verified Client Outcomes</span></div>
-      <h2><span class="lang-fr">Performances mesurées par secteur</span><span class="lang-en">Measured Performance Across Industries</span></h2>
-      <article class="card">
-        <div class="bar-list">
-          <div class="bar-row">
-            <span class="bar-label"><span class="lang-fr">Maison et piscines (É.-U.)</span><span class="lang-en">Home &amp; Pool Services (US)</span></span>
-            <span class="bar-track"><span class="bar-fill navy" style="width:100%"></span></span>
-            <span class="bar-metric"><span class="lang-fr">+1 115 % prospects</span><span class="lang-en">+1,115% Qualified Leads</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label"><span class="lang-fr">Automobile (R.-U.)</span><span class="lang-en">Automotive Dealer (UK)</span></span>
-            <span class="bar-track"><span class="bar-fill teal" style="width:68%"></span></span>
-            <span class="bar-metric"><span class="lang-fr">+224 % prospects</span><span class="lang-en">+224% Qualified Leads</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label"><span class="lang-fr">Commerce en ligne (R.-U.)</span><span class="lang-en">E-Commerce Retail (UK)</span></span>
-            <span class="bar-track"><span class="bar-fill olive" style="width:59%"></span></span>
-            <span class="bar-metric"><span class="lang-fr">+175 % ventes</span><span class="lang-en">+175% Sales Volume</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label"><span class="lang-fr">Redressement B2B (R.-U. / UE)</span><span class="lang-en">B2B Turnaround (UK &amp; EU)</span></span>
-            <span class="bar-track"><span class="bar-fill teal" style="width:48%"></span></span>
-            <span class="bar-metric"><span class="lang-fr">+100 % bénéfice net</span><span class="lang-en">+100% Net Profit</span></span>
-          </div>
-        </div>
-      </article>
-    </section>
+    <hr class="border-gray-200" />
 
-    <section id="contact" style="border-top: none; padding-top: 24px;">
-      <div class="booking-banner">
+    <!-- Contact Section -->
+    <section id="contact" class="card-border p-8 sm:p-10 bg-[#132a25] text-white space-y-6">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Start the Conversation</p>
+        <h2 class="text-3xl sm:text-4xl font-bold">Let's Build Your Next Profitable Growth Engine</h2>
+        <p class="text-sm sm:text-base text-gray-300 max-w-2xl">
+          Agencies, financial institutions, healthcare providers, and growth-focused enterprises partner with Stephie Morene on commercial strategy, execution, and hands-on team training.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2 text-sm">
         <div>
-          <h2><span class="lang-fr">Planifions une rencontre sur Google Meet</span><span class="lang-en">Book a Meeting on Google Meet</span></h2>
-          <p class="lang-fr">Pour un partenariat, l'organisation d'un événement ou un accompagnement commercial, réservez un créneau ou écrivez à contactus@moreneconsulting.com (+225 0566842033 · +353 870395175).</p>
-          <p class="lang-en">For partnerships, event collaborations, or client growth engagements, book a time slot or reach out at contactus@moreneconsulting.com (+225 0566842033 · +353 870395175).</p>
+          <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">Email</p>
+          <a href="mailto:contactus@moreneconsulting.com" class="hover:underline font-medium">
+            contactus@moreneconsulting.com
+          </a>
         </div>
-        <div class="booking-actions">
-          <a class="btn btn-light" href="https://YOUR-GOOGLE-MEET-LINK" target="_blank" rel="noopener">
-            <span class="lang-fr">Choisir un créneau Google Meet</span>
-            <span class="lang-en">Pick a Google Meet Slot</span>
+
+        <div>
+          <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">WhatsApp</p>
+          <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-medium text-emerald-200 hover:text-white underline">
+            +353 870395175 (Message on WhatsApp)
           </a>
-          <a class="btn btn-ghost" href="https://YOUR-LINKEDIN-1" target="_blank" rel="noopener">
-            <span class="lang-fr">LinkedIn principal</span>
-            <span class="lang-en">Primary LinkedIn</span>
-          </a>
-          <a class="btn btn-ghost" href="https://YOUR-LINKEDIN-2" target="_blank" rel="noopener">
-            <span class="lang-fr">Deuxième page LinkedIn</span>
-            <span class="lang-en">Second LinkedIn Page</span>
-          </a>
+        </div>
+
+        <div>
+          <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">Direct Phone</p>
+          <p class="font-medium"><a href="tel:+353870395175" class="hover:underline">+353 870395175</a></p>
+          <p class="font-medium"><a href="tel:+2250566842033" class="hover:underline">+225 0566842033</a></p>
         </div>
       </div>
     </section>
 
-    <footer>
-      <span>© 2026 Stephie Morene Niyomwungere</span>
-      <span>Français · English · Kirundi · Swahili</span>
-    </footer>
   </main>
 
-  <script>
-    function setLang(lang) {
-      const chosen = lang === 'en' ? 'en' : 'fr';
-      document.documentElement.lang = chosen;
-      document.title = chosen === 'en'
-        ? 'Stephie Morene Niyomwungere | Commercial Growth & Leadership Portfolio'
-        : 'Stephie Morene Niyomwungere | Portfolio Croissance Commerciale & Direction';
-      document.getElementById('btn-fr').classList.toggle('active', chosen === 'fr');
-      document.getElementById('btn-en').classList.toggle('active', chosen === 'en');
-      try { localStorage.setItem('portfolio_lang', chosen); } catch (e) {}
-    }
+  <footer class="max-w-5xl mx-auto px-6 py-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+    <p>© 2026 Stephie Morene Niyomwungere. All rights reserved.</p>
+    <p>French, English, Kirundi (Proficient) · Swahili (Intermediate)</p>
+  </footer>
 
-    (function initLang() {
-      try {
-        const saved = localStorage.getItem('portfolio_lang');
-        if (saved === 'en' || saved === 'fr') setLang(saved);
-      } catch (e) {}
-    })();
-  </script>
 </body>
 </html>
